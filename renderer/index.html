@@ -4,9 +4,69 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Email Client (Renderer)</title>
+    <link rel="stylesheet" href="/src/index.css">
   </head>
   <body>
+    <div id="ribbon">
+      <button id="inbox-btn">Inbox</button>
+      <button id="compose-btn">Compose</button>
+    </div>
+    <div id="main">
+      <div id="sidebar">
+      <ul>
+        <li id="folder-inbox">Inbox</li>
+        <li id="folder-sent">Sent</li>
+        <li id="folder-drafts">Drafts</li>
+        <li id="folder-trash">Trash</li>
+      </ul>
+      </div>
+      <div id="email-list"></div>
+      <div id="email-viewer"></div>
+      <div id="compose-window" style="display: none;">
+      <h2>Compose Email</h2>
+      <form id="compose-form">
+        <input type="text" id="to" placeholder="To" required /><br />
+        <input type="text" id="subject" placeholder="Subject" required /><br />
+        <textarea id="body" placeholder="Body" required></textarea><br />
+        <button type="submit">Send</button>
+        <button type="button" id="close-compose">Close</button>
+      </form>
+    </div>
+    </div>
     <div id="root"></div>
+    <script>
+      // Simple UI toggle: Inbox shows sidebar + list + viewer; Compose replaces viewer with compose window
+      const inboxBtn = document.getElementById('inbox-btn')
+      const composeBtn = document.getElementById('compose-btn')
+      const sidebar = document.getElementById('sidebar')
+      const emailList = document.getElementById('email-list')
+      const emailViewer = document.getElementById('email-viewer')
+      const composeWindow = document.getElementById('compose-window')
+
+      function showInbox() {
+        inboxBtn.classList.add('active')
+        composeBtn.classList.remove('active')
+        sidebar.style.display = ''
+        emailList.style.display = ''
+        emailViewer.style.display = ''
+        composeWindow.style.display = 'none'
+      }
+
+      function showCompose() {
+        composeBtn.classList.add('active')
+        inboxBtn.classList.remove('active')
+        sidebar.style.display = ''
+        emailList.style.display = ''
+        emailViewer.style.display = 'none'
+        composeWindow.style.display = ''
+      }
+
+      inboxBtn.addEventListener('click', showInbox)
+      composeBtn.addEventListener('click', showCompose)
+
+      // Set initial state
+      showInbox()
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

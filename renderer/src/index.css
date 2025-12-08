@@ -8,4 +8,85 @@ html, body, #root {
 
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
 }
+
+/* Ribbon (top buttons) */
+#ribbon {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6ecf2;
+}
+
+#ribbon button {
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#ribbon button.active {
+  background: #4338ca;
+  color: #fff;
+  border-color: rgba(0,0,0,0.06);
+}
+
+/* Main 3-column layout */
+#main {
+  display: grid;
+  grid-template-columns: 240px 1fr 2fr;
+  gap: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  height: calc(100vh - 56px);
+}
+
+#sidebar {
+  background: #fff;
+  border: 1px solid #e6ecf2;
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+#email-list {
+  background: #fff;
+  border: 1px solid #e6ecf2;
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+#email-viewer, #compose-window {
+  background: #fff;
+  border: 1px solid #e6ecf2;
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/* Small screens: stack vertically */
+@media (max-width: 900px) {
+  #main {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  #sidebar { order: 1 }
+  #email-list { order: 2 }
+  #email-viewer, #compose-window { order: 3 }
+}
+
